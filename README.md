@@ -16,8 +16,8 @@
 
 2. **关键词提取（Keyword Extraction）**  
    - 用户在文本框中输入自己的经历或简历内容。  
-   - 点击按钮后，将内容提交给后端的 `/extract` 接口。  
-   - 后端返回提取出的关键词，前端以 **bullet point 列表** 展示。
+   - 点击按钮后，将内容以对话框的形式发送在chat history里，并由前端提交给后端的 `/extract` 接口。  
+   - 后端返回提取出的关键词，前端以 **bullet point 列表** 的形式，像对话回复一样展示在chat hisotry里面。
 
 ---
 
@@ -67,19 +67,31 @@
     - 点击后调用 /extract 接口
     - 将返回的关键词以 bullet points (•) 展示在页面上
 
-界面结构示意：
+界面结构示意（示例）：
 ```
 +--------------------------------------------------------+
 | [ Button: Check Backend Health ] -> Backend is healthy |
 |--------------------------------------------------------|
-| [ Textarea: 输入你的经历 ]                              |
-| [ Button: Extract Keywords]                            |
+|                    Chat History                        |
 |                                                        |
-| Keywords:                                              |
-|  • backend                                             |
-|  • python                                              |
-|  • fastapi                                             |
-|  • aws                                                 |
+|                           +-------------------+        |
+|                           | my experience:    |        |
+|                           | Developed a python|        |
+|                           | backend system usi|        |
+|                           | ng fastapi and dep|        |
+|                           | loyed it on aws.  |        |
+|                           +-------------------+>>      |
+|   +-------------+                                      |
+|   | Keywords:   |                                      |
+|   | • backend   |                                      |
+|   | • python    |                                      |
+|   | • fastapi   |                                      |
+|   | • aws       |                                      |
+| <<+-------------+                                      |
+|                                                        |
+|               [ Textarea: 输入你的经历 ]                |
+|               [ Button: Extract Keywords]              |
+|                                                        |
 +--------------------------------------------------------+
 ```
 
