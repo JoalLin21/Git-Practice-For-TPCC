@@ -1,0 +1,32 @@
+# 进入后端目录
+cd ~/Desktop/Git-Practice-for-TPCC-mini-task/mini-task/backend
+
+# 激活虚拟环境
+source .venv/bin/activate
+
+# 启动 FastAPI 服务
+uvicorn main:app --reload --host 127.0.0.1 --port 8000
+
+# 进入前端目录
+cd ~/Desktop/Git-Practice-for-TPCC-mini-task/mini-task/frontend
+
+# 安装依赖（第一次才需要）
+npm install
+
+# 启动前端服务
+npm run dev
+
+# 关闭前后端
+lsof -ti:8000 | xargs kill -9 2>/dev/null
+lsof -ti:5173 | xargs kill -9 2>/dev/null
+lsof -ti:8000,5173 | xargs kill -9 2>/dev/null
+
+# push到远端
+cd ~/Desktop/Git-Practice-for-TPCC-mini-task
+pwd
+git status
+git add .
+git commit -m "评论"
+git branch
+git checkout -b 新建分支的名称      git checkout 更换分支的名称
+git push -u origin 分支名称
