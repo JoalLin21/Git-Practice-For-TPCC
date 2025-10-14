@@ -1,20 +1,30 @@
-# 进入后端目录
-cd ~/Desktop/Git-Practice-for-TPCC-mini-task/mini-task/backend
-
-# 激活虚拟环境
+从jacking哥的库运行：
+后端：
+cd ~/Desktop/Git-Practice-for-TPCC/mini-task
 source .venv/bin/activate
-
-# 启动 FastAPI 服务
+conda deactivate
+cd ~/Desktop/Git-Practice-for-TPCC/mini-task/backend
 uvicorn main:app --reload --host 127.0.0.1 --port 8000
 
-# 进入前端目录
+前端：
+cd ~/Desktop/Git-Practice-for-TPCC/mini-task/frontend
+npm run dev
+
+从我的库运行：
+后端：
+cd ~/Desktop/Git-Practice-for-TPCC-mini-task/mini-task
+source .venv/bin/activate
+conda deactivate
+cd ~/Desktop/Git-Practice-for-TPCC-mini-task/mini-task/backend
+uvicorn main:app --reload --host 127.0.0.1 --port 8000
+
+前端：
 cd ~/Desktop/Git-Practice-for-TPCC-mini-task/mini-task/frontend
+npm run dev
+
 
 # 安装依赖（第一次才需要）
 npm install
-
-# 启动前端服务
-npm run dev
 
 # 关闭前后端
 lsof -ti:8000 | xargs kill -9 2>/dev/null
